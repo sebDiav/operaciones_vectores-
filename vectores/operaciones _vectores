@@ -1,0 +1,178 @@
+import numpy as np
+import math
+
+# =========================================================
+# 1. ECUACIONES PARAMETRICAS Y ECUACION DE LA RECTA
+# =========================================================
+
+print("================================================")
+print("ECUACIONES PARAMETRICAS Y ECUACION DE LA RECTA")
+print("================================================")
+
+ejercicios = [
+    ((1,2), (5,6)),
+    ((-1,3), (2,9)),
+    ((0,0), (4,8)),
+    ((2,-1), (6,7)),
+    ((-3,5), (1,1))
+]
+
+for i, (A,B) in enumerate(ejercicios, start=1):
+
+    print(f"\nEJERCICIO {i}")
+
+    print(f"Punto A = {A}")
+    print(f"Punto B = {B}")
+
+    # Vector direccion
+    dx = B[0] - A[0]
+    dy = B[1] - A[1]
+
+    print("\nVector direccion:")
+    print(f"d = ({dx},{dy})")
+
+    # Parametricas
+    print("\nEcuaciones parametricas:")
+    print(f"x = {A[0]} + ({dx})t")
+    print(f"y = {A[1]} + ({dy})t")
+
+    # Pendiente
+    m = dy/dx
+
+    print("\nPendiente:")
+    print(f"m = {dy}/{dx} = {m}")
+
+    # Recta
+    b = A[1] - m*A[0]
+
+    print("\nEcuacion de la recta:")
+    print(f"y = {m}x + {b}")
+
+# =========================================================
+# 2. ECUACION CARTESIANA DEL PLANO
+# =========================================================
+
+print("\n================================================")
+print("ECUACION CARTESIANA DEL PLANO")
+print("================================================")
+
+def ecuacion_plano(P,Q,R):
+
+    P = np.array(P)
+    Q = np.array(Q)
+    R = np.array(R)
+
+    print(f"\nP = {P}")
+    print(f"Q = {Q}")
+    print(f"R = {R}")
+
+    # Vectores directores
+    PQ = Q - P
+    PR = R - P
+
+    print("\nVectores directores:")
+    print(f"PQ = {PQ}")
+    print(f"PR = {PR}")
+
+    # Producto cruz
+    normal = np.cross(PQ,PR)
+
+    A,B,C = normal
+
+    print("\nVector normal:")
+    print(normal)
+
+    x0,y0,z0 = P
+
+    D = -(A*x0 + B*y0 + C*z0)
+
+    print("\nEcuacion cartesiana del plano:")
+    print(f"{A}x + {B}y + {C}z + ({D}) = 0")
+
+# a)
+ecuacion_plano((1,-2,3),(4,6,1),(-2,1,1))
+
+# b)
+ecuacion_plano((1,-1,1),(2,3,5),(6,-4,3))
+
+# =========================================================
+# 3. INTERSECCION RECTA - PLANO
+# =========================================================
+
+print("\n================================================")
+print("INTERSECCION RECTA Y PLANO")
+print("================================================")
+
+Q = np.array([1,-1,1])
+P = np.array([1,-1,2])
+N = np.array([1,2,3])
+
+print(f"Q = {Q}")
+print(f"P = {P}")
+print(f"N = {N}")
+
+print("\nRecta parametrica:")
+
+print(f"x = {P[0]} + {N[0]}t")
+print(f"y = {P[1]} + {N[1]}t")
+print(f"z = {P[2]} + {N[2]}t")
+
+# Plano perpendicular a N y que pasa por Q
+A,B,C = N
+x0,y0,z0 = Q
+
+D = -(A*x0 + B*y0 + C*z0)
+
+print("\nPlano:")
+print(f"{A}x + {B}y + {C}z + ({D}) = 0")
+
+# Sustitucion
+t = ((A*x0 + B*y0 + C*z0) - (A*P[0] + B*P[1] + C*P[2])) / (A*N[0] + B*N[1] + C*N[2])
+
+interseccion = P + t*N
+
+print("\nValor de t:")
+print(t)
+
+print("\nPunto de interseccion:")
+print(interseccion)
+
+# =========================================================
+# 4. APLICACION PRACTICA
+# =========================================================
+
+print("\n================================================")
+print("APLICACION PRACTICA")
+print("================================================")
+
+print("""
+Problema:
+Un dron despega desde el punto (1,2,3) y vuela
+sobre un plano determinado por tres puntos del espacio.
+Se desea encontrar la ecuacion del plano para
+determinar la trayectoria del dron.
+""")
+
+A = np.array([1,2,3])
+B = np.array([4,0,1])
+C = np.array([2,5,6])
+
+AB = B - A
+AC = C - A
+
+normal = np.cross(AB,AC)
+
+a,b,c = normal
+
+d = -(a*A[0] + b*A[1] + c*A[2])
+
+print("Puntos del plano:")
+print(f"A = {A}")
+print(f"B = {B}")
+print(f"C = {C}")
+
+print("\nVector normal:")
+print(normal)
+
+print("\nEcuacion del plano:")
+print(f"{a}x + {b}y + {c}z + ({d}) = 0")
